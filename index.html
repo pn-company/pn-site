@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!--
+  合同会社PN 公式サイト（1ファイル完結・静的）
+  正本: pn-ai-system / GitHub。プロジェクト概要: ../../clients/pn-self/project-brief.md
+  暫定: ブランドカラー=ネイビー（ロゴ受領後に調整）／ロゴ=テキストロゴ（assets/logo 受領後に差し替え）
+  公開ルート: workflows/lp-production.md（push→Vercel自動デプロイ）
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>合同会社PN｜良いモノ・人・文化を埋もれさせない</title>
+<meta name="description" content="合同会社PNは「良いモノ・人・文化を埋もれさせない」を理念に、SNS運用・採用支援・動画制作・AI活用支援を提供します。自社メディアで実証したAI主導のノウハウを、そのまま企業の成果へ。" />
+<meta property="og:title" content="合同会社PN｜良いモノ・人・文化を埋もれさせない" />
+<meta property="og:description" content="SNS運用・採用支援・動画制作・AI活用支援。自社で実証したAI主導の仕組みを企業の成果へ。" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#D81F4E" />
+
+<style>
+  :root{
+    --brand:#D81F4E;        /* メインカラー（ロゴのクリムゾン） */
+    --brand-dark:#A8163C;   /* 濃いめ（hover等） */
+    --accent:#E8512E;       /* アクセント（ロゴのオレンジ） */
+    --grad:linear-gradient(120deg,#C2185B,#E8512E); /* ロゴのグラデーション */
+    --ink:#1a1a1a; --muted:#5b6470; --line:#e6e8eb; --bg:#ffffff; --bg2:#f6f8fa;
+    --max:1080px; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.8;background:var(--bg);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  section{padding:72px 0}
+  h2{font-size:clamp(24px,4vw,34px);text-align:center;line-height:1.4;margin-bottom:12px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;letter-spacing:.12em;margin-bottom:36px}
+  .lead{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 40px}
+
+  /* ヘッダーナビ */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.04em;color:var(--brand);text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo img{height:34px;width:auto;display:block}
+  .logo .mark{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;background:var(--grad);color:#fff;border-radius:9px;font-size:15px}
+  .nav-links{display:flex;gap:24px;align-items:center}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+  .nav-links a.cta{background:var(--brand);color:#fff;padding:9px 18px;border-radius:999px}
+  @media(max-width:680px){.nav-links a:not(.cta){display:none}}
+
+  /* CTA ボタン */
+  .btn{display:inline-block;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;
+       padding:18px 40px;border-radius:999px;font-size:18px;transition:.2s;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .btn:hover{background:var(--brand-dark);transform:translateY(-2px)}
+
+  /* FV */
+  .fv{background:linear-gradient(120deg,#C2185B,#E8512E);color:#fff;text-align:center;padding:104px 0 96px;position:relative;overflow:hidden}
+  .fv::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.22),transparent 45%);pointer-events:none}
+  .fv .wrap{position:relative;z-index:1}
+  .fv h1{font-size:clamp(28px,6vw,50px);line-height:1.32;margin-bottom:20px}
+  .fv p{font-size:clamp(16px,2.5vw,20px);opacity:.95;margin-bottom:36px}
+  .fv .btn{background:#fff;color:var(--brand-dark)}
+  .fv .btn:hover{background:#f1f1f1}
+  .fv .note{display:block;margin-top:16px;font-size:13px;opacity:.85}
+
+  /* 理念 */
+  .philosophy{text-align:center}
+  .philosophy .big{font-size:clamp(24px,5vw,40px);font-weight:800;line-height:1.5;color:var(--brand);margin:8px auto 24px;max-width:780px}
+  .philosophy p{color:var(--muted);max-width:720px;margin:0 auto}
+
+  /* 事業 */
+  .services{background:var(--bg2)}
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.2s}
+  .svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.07)}
+  .svc .ico{font-size:32px;margin-bottom:14px}
+  .svc h3{font-size:19px;margin-bottom:10px}
+  .svc p{color:var(--muted);font-size:15px}
+
+  /* なぜPN */
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+  .why{padding:28px;border-radius:var(--radius);border:1px solid var(--line)}
+  .why .num{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;background:var(--brand);color:#fff;border-radius:50%;font-weight:700;margin-bottom:14px}
+  .why h3{font-size:18px;margin-bottom:10px}
+  .why p{color:var(--muted);font-size:15px}
+
+  /* 実績 */
+  .works{background:var(--bg2)}
+  .work-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .work-card .tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  .work-card h3{font-size:20px;margin-bottom:10px}
+  .work-card p{color:var(--muted);font-size:15px}
+  .work-note{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+
+  /* 会社概要 */
+  .company .tbl{max-width:680px;margin:0 auto;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .company .row{display:flex;border-bottom:1px solid var(--line)}
+  .company .row:last-child{border-bottom:none}
+  .company .k{flex:0 0 140px;background:var(--bg2);padding:16px 20px;font-weight:700;font-size:14px}
+  .company .v{padding:16px 20px;font-size:15px;color:var(--ink)}
+  .company .v .soon{color:var(--muted);font-size:13px}
+
+  /* CTA 締め */
+  .cta-final{background:var(--brand);color:#fff;text-align:center}
+  .cta-final h2{color:#fff}
+  .cta-final p{opacity:.95;max-width:640px;margin:0 auto 32px}
+  .cta-final .btn{background:#fff;color:var(--brand-dark)}
+
+  footer{background:#0f1419;color:#9aa4af;text-align:center;padding:36px 24px;font-size:13px}
+  footer a{color:#cfd6dd;text-decoration:none}
+  footer .fnav{margin-bottom:12px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- ============ ヘッダーナビ ============ -->
+<nav class="nav">
+  <div class="wrap">
+    <!-- ロゴ：assets/logo-pn.png を配置すると実ロゴ表示。未配置時はPNマークにフォールバック -->
+    <a class="logo" href="#top">
+      <img src="assets/logo-pn.png" alt="合同会社PN ロゴ" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+      <span class="mark" style="display:none">PN</span>
+      合同会社PN
+    </a>
+    <div class="nav-links">
+      <a href="#services">事業</a>
+      <a href="#why">なぜPN</a>
+      <a href="#works">実績</a>
+      <a href="#company">会社概要</a>
+      <a class="cta" href="mailto:yuuri.minami@pn-works-jp.com">お問い合わせ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ FV ============ -->
+<header class="fv" id="top">
+  <div class="wrap">
+    <h1>良いモノ・人・文化を、<br>埋もれさせない。</h1>
+    <p>合同会社PNは、自社メディアで実証したAI主導の仕組みを、<br>企業のSNS・採用・動画・AI活用の成果へとつなぎます。</p>
+    <a class="btn" href="mailto:yuuri.minami@pn-works-jp.com">相談する（無料）</a>
+    <span class="note">SNS運用 ／ 採用支援 ／ 動画制作 ／ AI活用支援</span>
+  </div>
+</header>
+
+<!-- ============ 理念 ============ -->
+<section class="philosophy" id="philosophy">
+  <div class="wrap">
+    <p class="sub">PHILOSOPHY</p>
+    <div class="big">良いモノ・人・文化を埋もれさせない</div>
+    <p>本当に価値あるものが、伝え方や仕組みの不足だけで埋もれていく。私たちはAIを基盤にした制作・運用の仕組みで、その「埋もれ」をなくします。自社でまず試し、効果が出た型だけを企業に届けるのがPNのやり方です。</p>
+  </div>
+</section>
+
+<!-- ============ 事業 ============ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <p class="sub">SERVICES</p>
+    <h2>4つの事業で、価値を世に出す</h2>
+    <p class="lead">企画から制作・運用・分析まで、AIが一気通貫で動く体制。人は重要な判断に集中できます。</p>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="ico">📱</div>
+        <h3>SNS運用</h3>
+        <p>企画・台本・クリエイティブ・投稿文をAIで量産し、勝ち筋を横断ナレッジで再現。自社メディアで磨いた運用をそのまま提供します。</p>
+      </div>
+      <div class="svc">
+        <div class="ico">🤝</div>
+        <h3>採用支援</h3>
+        <p>人手不足の現場に、SNS採用マーケと採用広報コンテンツで応募を生み出す。実在の採用課題に伴走して成果を追います。</p>
+      </div>
+      <div class="svc">
+        <div class="ico">🎬</div>
+        <h3>動画制作</h3>
+        <p>AI動画生成を活用し、SNSバズ動画から商品プロモ、シネマティック映像まで。スピードとコストで従来制作を上回ります。</p>
+      </div>
+      <div class="svc">
+        <div class="ico">🧠</div>
+        <h3>AI活用支援</h3>
+        <p>制作・運用・分析を自動化するAIオペレーションの設計・導入を支援。「AIで何ができるか」を実装まで落とします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ なぜPN ============ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <p class="sub">WHY PN</p>
+    <h2>選ばれる理由</h2>
+    <div class="why-grid">
+      <div class="why"><span class="num">1</span><h3>AI主導の自走オペレーション</h3><p>企画から分析まで一気通貫でAIが回す。人的工数に縛られず、スピードと量を両立します。</p></div>
+      <div class="why"><span class="num">2</span><h3>自社で実証 → 他社へ提供</h3><p>まず自社メディアで試し、効果が出た型だけを提供。机上論ではなく実証済みのノウハウです。</p></div>
+      <div class="why"><span class="num">3</span><h3>承認ゲート型の半自動運用</h3><p>自動化で工数を削りつつ、重要判断は必ず人が承認。暴走リスクを避けながら高速に回します。</p></div>
+      <div class="why"><span class="num">4</span><h3>AI共通OSによる品質再現</h3><p>役割・手順・ナレッジを一つのシステムに集約。誰が・どのツールで作業しても同じ品質を再現します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 実績 ============ -->
+<section class="works" id="works">
+  <div class="wrap">
+    <p class="sub">WORKS</p>
+    <h2>実績・取り組み</h2>
+    <div class="work-card">
+      <span class="tag">採用支援・進行中</span>
+      <h3>バス運転士の採用支援（運輸業）</h3>
+      <p>深刻な人手不足を背景に、SNS採用マーケと採用広報コンテンツで応募獲得に伴走。社員アンケートによる現場の声の可視化から着手し、採用ブランディングを設計しています。</p>
+    </div>
+    <p class="work-note">※ 成果指標・お客様の声は、許諾が得られ次第こちらに掲載します。</p>
+  </div>
+</section>
+
+<!-- ============ 会社概要 ============ -->
+<section class="company" id="company">
+  <div class="wrap">
+    <p class="sub">COMPANY</p>
+    <h2>会社概要</h2>
+    <div class="tbl">
+      <div class="row"><div class="k">会社名</div><div class="v">合同会社PN</div></div>
+      <div class="row"><div class="k">理念</div><div class="v">良いモノ・人・文化を埋もれさせない</div></div>
+      <div class="row"><div class="k">事業内容</div><div class="v">SNS運用 ／ 採用支援 ／ 動画制作 ／ AI活用支援</div></div>
+      <div class="row"><div class="k">所在地</div><div class="v"><span class="soon">準備中</span></div></div>
+      <div class="row"><div class="k">設立</div><div class="v"><span class="soon">準備中</span></div></div>
+      <div class="row"><div class="k">代表者</div><div class="v"><span class="soon">準備中</span></div></div>
+      <div class="row"><div class="k">お問い合わせ</div><div class="v"><a href="mailto:yuuri.minami@pn-works-jp.com">yuuri.minami@pn-works-jp.com</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA 締め ============ -->
+<section class="cta-final">
+  <div class="wrap">
+    <h2>その価値、埋もれさせない。</h2>
+    <p>SNS・採用・動画・AI活用——どこからでも構いません。まずは現状の課題をお聞かせください。</p>
+    <a class="btn" href="mailto:yuuri.minami@pn-works-jp.com">相談する（無料）</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="#services">事業</a>
+      <a href="#why">なぜPN</a>
+      <a href="#works">実績</a>
+      <a href="#company">会社概要</a>
+      <a href="mailto:yuuri.minami@pn-works-jp.com">お問い合わせ</a>
+    </div>
+    © 2026 合同会社PN — 良いモノ・人・文化を埋もれさせない
+  </div>
+</footer>
+
+</body>
+</html>
